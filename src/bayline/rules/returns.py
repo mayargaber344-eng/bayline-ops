@@ -6,6 +6,7 @@ from ..models import ReturnDecision, ReturnReason
 from ..status import events_at
 from ..timeutil import local_date
 
+
 def check_return(shipment, events, merchant, existing_returns, requested_at) -> ReturnDecision:
     delivered = [e for e in events_at(events, requested_at) if e.code == "DELIVERED"]
     day = None
